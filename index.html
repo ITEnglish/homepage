@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인터랙티브 포트폴리오 & 자기소개</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        // Tailwind Config Customization
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom dynamic styles and edit-mode indicators */
+        .editable-active [contenteditable="true"] {
+            outline: 2px dashed #8b5cf6;
+            outline-offset: 4px;
+            background-color: rgba(139, 92, 246, 0.05);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        .editable-active [contenteditable="true"]:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+        .editable-active [contenteditable="true"]:focus {
+            outline: 2px solid #7c3aed;
+            background-color: rgba(139, 92, 246, 0.15);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.1);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b5cf6;
+            border-radius: 9999px;
+        }
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Typing animation caret */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { color: transparent }
+            50% { color: #8b5cf6 }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel border-b transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-500 to-indigo-500 flex items-center justify-center text-white font-bold shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    P
+                </div>
+                <span id="nav-logo-text" contenteditable="true" class="font-bold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent">PORTFOLIO</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium hover:text-brand-500 transition-colors">소개 (About)</a>
+                <a href="#skills" class="text-sm font-medium hover:text-brand-500 transition-colors">기술 (Skills)</a>
+                <a href="#projects" class="text-sm font-medium hover:text-brand-500 transition-colors">프로젝트 (Projects)</a>
+                <a href="#guestbook" class="text-sm font-medium hover:text-brand-500 transition-colors">방명록 (Guestbook)</a>
+                <a href="#contact" class="text-sm font-medium hover:text-brand-500 transition-colors">연락처 (Contact)</a>
+            </nav>
+
+            <!-- Utility Buttons (Theme Toggle, Edit Mode Trigger, Mobile Nav Trigger) -->
+            <div class="flex items-center gap-3">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-200/50 dark:bg-slate-800/50 hover:bg-brand-100 dark:hover:bg-brand-900/30 text-slate-700 dark:text-slate-300 hover:text-brand-600 transition-all" title="테마 변경">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+                
+                <!-- Live Edit Toggle Button -->
+                <button id="edit-toggle" class="px-3 py-2 rounded-lg bg-brand-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-lg shadow-brand-500/20 hover:bg-brand-600 transition-all" title="실시간으로 텍스트를 클릭해 수정하세요!">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="hidden sm:inline">편집 모드 켜기</span>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="p-2 rounded-lg md:hidden text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-b px-4 py-4 space-y-3">
+            <a href="#about" class="block text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">소개 (About)</a>
+            <a href="#skills" class="block text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">기술 (Skills)</a>
+            <a href="#projects" class="block text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">프로젝트 (Projects)</a>
+            <a href="#guestbook" class="block text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">방명록 (Guestbook)</a>
+            <a href="#contact" class="block text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">연락처 (Contact)</a>
+        </div>
+    </header>
+
+    <!-- Edit Control Bar (Sticky overlay when edit mode is active) -->
+    <div id="edit-control-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white py-3 px-6 rounded-2xl shadow-2xl flex items-center gap-4 border border-brand-500/30 animate-bounce duration-1000">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="text-xs font-semibold text-slate-300">실시간 편집 모드 활성화 중</span>
+        </div>
+        <div class="h-4 w-[1px] bg-slate-700"></div>
+        <button id="save-html-btn" class="bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+            <i class="fa-solid fa-copy"></i>
+            <span>현재 상태로 HTML 복사</span>
+        </button>
+        <button id="reset-content-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-all">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>초기화</span>
+        </button>
+    </div>
+
+    <!-- Live Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden">
+        <!-- Background decorative glows -->
+        <div class="absolute top-1/4 left-1/10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-brand-500/10 dark:bg-brand-500/5 blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-500/5 blur-3xl -z-10 animate-pulse" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left: Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Tech Tag -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-bold tracking-wider uppercase">
+                        <i class="fa-solid fa-code"></i>
+                        <span id="hero-tag" contenteditable="true">WELCOME TO MY CREATIVE PORTFOLIO</span>
+                    </div>
+                    
+                    <!-- Dynamic Introduction -->
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                        안녕하세요!<br>
+                        <span id="hero-title-main" contenteditable="true" class="bg-gradient-to-r from-brand-600 to-indigo-600 dark:from-brand-400 dark:to-indigo-400 bg-clip-text text-transparent">크리에이티브 개발자</span><br>
+                        <span id="typing-text" class="typing-cursor text-slate-900 dark:text-white"></span>
+                    </h1>
+                    
+                    <p id="hero-description" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        최고의 사용자 경험을 설계하기 위해 끊임없이 배우고 발전하는 개발자입니다. 직관적인 디자인과 탄탄한 성능을 지향하며, 기술을 통해 일상의 가치 있는 변화를 만드는 것에 큰 흥미를 느낍니다.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-brand-500 text-white font-semibold flex items-center gap-2 hover:bg-brand-600 shadow-lg shadow-brand-500/20 hover:scale-102 transition-all">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="hero-btn-primary-text" contenteditable="true">협업 제안하기</span>
+                        </a>
+                        <a href="#projects" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 hover:scale-102 transition-all">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span id="hero-btn-secondary-text" contenteditable="true">프로젝트 보기</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Right: Avatar/Visual Graphic -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
+                        <!-- Orbit Rings -->
+                        <div class="absolute inset-0 rounded-full border-2 border-brand-500/20 dark:border-brand-500/10 animate-spin" style="animation-duration: 15s;"></div>
+                        <div class="absolute inset-4 rounded-full border border-indigo-500/20 dark:border-indigo-500/10 animate-spin" style="animation-duration: 8s; animation-direction: reverse;"></div>
+                        
+                        <!-- Main Frame -->
+                        <div class="absolute inset-8 rounded-3xl overflow-hidden bg-gradient-to-tr from-brand-500/20 to-indigo-500/20 border border-brand-500/30 flex items-center justify-center shadow-inner group">
+                            <!-- Avatar Placeholder Icon / Visual SVG -->
+                            <svg class="w-1/2 h-1/2 text-brand-500/80 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <!-- Floating badges representing tech stack -->
+                        <div class="absolute top-8 left-8 w-12 h-12 rounded-xl glass-panel shadow-lg flex items-center justify-center text-xl text-yellow-500 hover:scale-110 transition-transform cursor-pointer" title="JavaScript">
+                            <i class="fa-brands fa-js"></i>
+                        </div>
+                        <div class="absolute bottom-12 left-4 w-12 h-12 rounded-xl glass-panel shadow-lg flex items-center justify-center text-xl text-cyan-500 hover:scale-110 transition-transform cursor-pointer" title="React">
+                            <i class="fa-brands fa-react"></i>
+                        </div>
+                        <div class="absolute top-1/2 right-4 w-12 h-12 rounded-xl glass-panel shadow-lg flex items-center justify-center text-xl text-brand-500 hover:scale-110 transition-transform cursor-pointer" title="Figma">
+                            <i class="fa-brands fa-figma"></i>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-extrabold tracking-tight" id="about-title" contenteditable="true">나를 소개합니다</h2>
+                <div class="h-1 w-12 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400" id="about-subtitle" contenteditable="true">도전을 두려워하지 않으며 언제나 더 나은 솔루션을 고민하는 저의 상세한 프로필입니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Left Column: Biography Detail Card -->
+                <div class="glass-panel rounded-2xl p-8 shadow-xl space-y-6">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-circle-user text-brand-500"></i>
+                        <span id="bio-title" contenteditable="true">프로필 요약</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">이름</span>
+                            <p id="profile-name" contenteditable="true" class="font-semibold text-slate-800 dark:text-slate-200">홍길동 (Hong Gil Dong)</p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">생년월일 / 주소</span>
+                            <p id="profile-birth" contenteditable="true" class="font-semibold text-slate-800 dark:text-slate-200">1998.05.15 / 서울특별시 마포구</p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">연락처 / 이메일</span>
+                            <p id="profile-email" contenteditable="true" class="font-semibold text-slate-800 dark:text-slate-200">contact@example.com</p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-xs text-slate-400">역할 / 업무</span>
+                            <p id="profile-role" contenteditable="true" class="font-semibold text-slate-800 dark:text-slate-200">프론트엔드 엔지니어</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200 dark:border-slate-800">
+                    
+                    <div class="space-y-4">
+                        <h4 class="font-semibold text-sm text-slate-400 uppercase tracking-wider">나의 철학</h4>
+                        <p id="bio-philosophy" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            "사용자가 마주하는 첫 1초를 사로잡는 것은 기술이 아닌 세심한 배려입니다." 저는 기술적 깊이뿐만 아니라 디자이너, 마케터 등 직군 간 활발한 조화와 사용자 친화적인 설계를 가장 가치있게 생각합니다.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Timeline/Experience -->
+                <div class="space-y-8">
+                    <h3 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-briefcase text-brand-500"></i>
+                        <span>히스토리 & 경력</span>
+                    </h3>
+                    
+                    <!-- Vertical Timeline -->
+                    <div class="border-l-2 border-brand-500/30 dark:border-brand-500/20 pl-6 space-y-8 ml-3 relative">
+                        
+                        <!-- Item 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-50 dark:border-slate-950"></span>
+                            <div class="space-y-1">
+                                <span id="time-1-date" contenteditable="true" class="text-xs font-bold text-brand-600 dark:text-brand-400">2024.03 - 현재</span>
+                                <h4 id="time-1-title" contenteditable="true" class="font-semibold text-base">메이저 테크 기업 - 프론트엔드 개발팀</h4>
+                                <p id="time-1-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm">
+                                    대형 웹 애플리케이션 프레임워크 설계와 성능 최적화, 컴포넌트 라이브러리 개발 주도.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500/50 border-4 border-slate-50 dark:border-slate-950"></span>
+                            <div class="space-y-1">
+                                <span id="time-2-date" contenteditable="true" class="text-xs font-bold text-brand-600 dark:text-brand-400">2022.01 - 2024.02</span>
+                                <h4 id="time-2-title" contenteditable="true" class="font-semibold text-base">스타트업 핀테크 플랫폼 - 풀스택 개발자</h4>
+                                <p id="time-2-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm">
+                                    사용자 금융 자산 트래킹 대시보드 개발, API 설계 및 반응형 모바일 퍼스트 프론트엔드 구현.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500/50 border-4 border-slate-50 dark:border-slate-950"></span>
+                            <div class="space-y-1">
+                                <span id="time-3-date" contenteditable="true" class="text-xs font-bold text-brand-600 dark:text-brand-400">2021년 12월</span>
+                                <h4 id="time-3-title" contenteditable="true" class="font-semibold text-base">컴퓨터공학과 학사 졸업</h4>
+                                <p id="time-3-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm">
+                                    컴퓨터 소프트웨어 공학 전공, 웹 표준 및 분산 분산 컴퓨팅 연구.
+                                </p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-extrabold tracking-tight" id="skills-title" contenteditable="true">기술적 역량</h2>
+                <div class="h-1 w-12 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400" id="skills-subtitle" contenteditable="true">제 전문적인 도구들과 숙련도를 나타낸 그래프입니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Skill Card 1 (Frontend) -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-html5"></i>
+                        </div>
+                        <div>
+                            <h3 id="skill-cat-1" contenteditable="true" class="font-bold text-lg">Frontend Core</h3>
+                            <span class="text-xs text-slate-400">HTML / CSS / Javascript / Typescript</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-1-1-name" contenteditable="true">Javascript</span>
+                                <span id="skill-1-1-val" contenteditable="true">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-1-2-name" contenteditable="true">React / Vue</span>
+                                <span id="skill-1-2-val" contenteditable="true">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-1-3-name" contenteditable="true">Tailwind CSS</span>
+                                <span id="skill-1-3-val" contenteditable="true">95%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2 (Backend) -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-node"></i>
+                        </div>
+                        <div>
+                            <h3 id="skill-cat-2" contenteditable="true" class="font-bold text-lg">Backend & DB</h3>
+                            <span class="text-xs text-slate-400">Server Side Engineering</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-2-1-name" contenteditable="true">Node.js (Express / NestJS)</span>
+                                <span id="skill-2-1-val" contenteditable="true">75%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-2-2-name" contenteditable="true">SQL / NoSQL (MongoDB)</span>
+                                <span id="skill-2-2-val" contenteditable="true">80%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-2-3-name" contenteditable="true">Restful API Design</span>
+                                <span id="skill-2-3-val" contenteditable="true">85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 (Tools & Design) -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <h3 id="skill-cat-3" contenteditable="true" class="font-bold text-lg">Tools & UI/UX</h3>
+                            <span class="text-xs text-slate-400">Collaboration & Prototyping</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-3-1-name" contenteditable="true">Git & GitHub Workflow</span>
+                                <span id="skill-3-1-val" contenteditable="true">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-3-2-name" contenteditable="true">Figma & Adobe Tools</span>
+                                <span id="skill-3-2-val" contenteditable="true">80%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill item -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span id="skill-3-3-name" contenteditable="true">Docker & CI/CD Basics</span>
+                                <span id="skill-3-3-val" contenteditable="true">70%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-500" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <h2 class="text-3xl font-extrabold tracking-tight" id="projects-title" contenteditable="true">포트폴리오 프로젝트</h2>
+                <div class="h-1 w-12 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400" id="projects-subtitle" contenteditable="true">기획부터 배포까지, 직접 구현하고 디자인한 주요 프로젝트입니다.</p>
+            </div>
+            
+            <!-- Category Filter Buttons -->
+            <div class="flex justify-center flex-wrap gap-2 mb-12">
+                <button class="project-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-brand-500 text-white shadow-lg shadow-brand-500/10 transition-all" data-filter="all">전체보기</button>
+                <button class="project-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all" data-filter="web">웹 서비스</button>
+                <button class="project-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all" data-filter="app">앱 개발</button>
+                <button class="project-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all" data-filter="design">UI/UX 디자인</button>
+            </div>
+            
+            <!-- Grid Projects (Editable and filterable) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- Project 1 (Web) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden shadow-xl hover:scale-102 transition-all flex flex-col" data-category="web">
+                    <div class="h-48 bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white relative group">
+                        <!-- Icon representation instead of broken URL images -->
+                        <i class="fa-solid fa-wallet text-6xl opacity-80 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-brand-500/80 text-white text-[10px] uppercase font-extrabold px-2 py-1 rounded-full">WEB APP</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <h3 id="proj-1-title" contenteditable="true" class="font-bold text-xl text-slate-800 dark:text-slate-100">AI 가계부 플랫폼 "Smart Wallet"</h3>
+                        <p id="proj-1-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            사용자의 영수증 촬영 한 장으로 소비 내역을 알아서 분류하고, 가독성 높은 맞춤 대시보드를 제공해 스마트한 자산 설계를 돕는 웹 서비스입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">React</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Tailwind CSS</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">FastAPI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 (App) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden shadow-xl hover:scale-102 transition-all flex flex-col" data-category="app">
+                    <div class="h-48 bg-gradient-to-tr from-cyan-600 to-emerald-600 flex items-center justify-center text-white relative group">
+                        <i class="fa-solid fa-bicycle text-6xl opacity-80 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-emerald-500/80 text-white text-[10px] uppercase font-extrabold px-2 py-1 rounded-full">APP</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <h3 id="proj-2-title" contenteditable="true" class="font-bold text-xl text-slate-800 dark:text-slate-100">위치 기반 러닝 어플 "RunCycle"</h3>
+                        <p id="proj-2-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            실시간 GPS 지도를 활용해 나만의 운동 경로를 개척 및 공유하고, 전국의 러너들과 상호간 비대면 러닝 레이스를 펼칠 수 있는 인터랙티브 모바일 어플입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Flutter</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Firebase</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Google Maps API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Design) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden shadow-xl hover:scale-102 transition-all flex flex-col" data-category="design">
+                    <div class="h-48 bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white relative group">
+                        <i class="fa-solid fa-wand-magic-sparkles text-6xl opacity-80 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-4 left-4 bg-purple-500/80 text-white text-[10px] uppercase font-extrabold px-2 py-1 rounded-full">UI/UX DESIGN</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <h3 id="proj-3-title" contenteditable="true" class="font-bold text-xl text-slate-800 dark:text-slate-100">의료 상호 작용 키오스크 디자인</h3>
+                        <p id="proj-3-desc" contenteditable="true" class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            디지털 기기에 익숙하지 않은 노약자 및 시각 약자를 위해 음성 지원, 큰 글씨 UI 구조 및 가독성을 극대화한 스마트 병원 키오스크 디자인 설계입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Figma</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">Prototyping</span>
+                            <span class="text-[11px] font-semibold bg-slate-200/60 dark:bg-slate-800 px-2 py-1 rounded">User Testing</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Guestbook Section (Stores items in LocalStorage for dynamic utility) -->
+    <section id="guestbook" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <h2 class="text-3xl font-extrabold tracking-tight" id="guestbook-title" contenteditable="true">온라인 방명록</h2>
+                <div class="h-1 w-12 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400" id="guestbook-subtitle" contenteditable="true">저에게 응원의 메시지나 한 줄 인사말을 편하게 남겨주세요!</p>
+            </div>
+            
+            <!-- Guestbook form & message container -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl space-y-8">
+                <form id="guestbook-form" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+                    <div class="sm:col-span-1 space-y-2">
+                        <label class="text-xs font-bold text-slate-400">작성자</label>
+                        <input id="guest-name" type="text" placeholder="이름" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-2 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                    </div>
+                    <div class="sm:col-span-2 space-y-2">
+                        <label class="text-xs font-bold text-slate-400">메시지</label>
+                        <input id="guest-msg" type="text" placeholder="응원의 한 마디를 남겨보세요!" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-2 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                    </div>
+                    <button type="submit" class="sm:col-span-1 w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-2 px-4 rounded-lg text-sm transition-all shadow-md shadow-brand-500/10 flex items-center justify-center gap-1.5 h-[38px]">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>등록하기</span>
+                    </button>
+                </form>
+                
+                <hr class="border-slate-200 dark:border-slate-800">
+                
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-slate-500 flex items-center justify-between">
+                        <span>최근 메시지</span>
+                        <span id="guestbook-count" class="text-xs text-brand-500">방명록 (0개)</span>
+                    </h4>
+                    
+                    <!-- Dynamic comment list goes here -->
+                    <div id="guest-list" class="max-h-72 overflow-y-auto space-y-3 pr-2">
+                        <!-- Default empty state -->
+                        <p id="guest-empty" class="text-center text-slate-400 text-sm py-6">첫 번째 방명록을 작성해 주세요! ✍️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-extrabold tracking-tight" id="contact-title" contenteditable="true">함께 시작해 봐요!</h2>
+                <div class="h-1 w-12 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 dark:text-slate-400" id="contact-subtitle" contenteditable="true">멋진 기회가 있다면 언제든 연락해 주세요. 빠른 시일 내에 답변을 드리겠습니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact info details (Left side) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-2xl font-bold" id="contact-greet" contenteditable="true">Let's build together</h3>
+                    <p class="text-slate-600 dark:text-slate-400" id="contact-greet-desc" contenteditable="true">
+                        궁금한 점이 있으시거나 비즈니스 협업 제안, 커피 챗 등 언제든 열려있습니다. 다양한 기술 스택에 관한 교류도 환영합니다!
+                    </p>
+                    
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400">Email 주소</span>
+                                <p class="font-semibold text-sm hover:text-brand-500 transition-colors cursor-pointer" id="contact-mail" contenteditable="true">myname@domain.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400">연락 가능한 전화번호</span>
+                                <p class="font-semibold text-sm hover:text-brand-500 transition-colors cursor-pointer" id="contact-tel" contenteditable="true">010-1234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400">활동 기지국</span>
+                                <p class="font-semibold text-sm" id="contact-loc" contenteditable="true">서울특별시 마포구 / 원격 근무 가능</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive dynamic contact form (Right side) -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-400">성함 또는 기업명</label>
+                                <input id="form-name" type="text" placeholder="홍길동" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-slate-400">이메일 주소</label>
+                                <input id="form-email" type="email" placeholder="you@domain.com" required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400">제목</label>
+                            <input id="form-subject" type="text" placeholder="협업 문의 드립니다." required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-400">상세 메시지</label>
+                            <textarea id="form-msg" rows="4" placeholder="여기에 대화 내용을 자유롭게 적어주세요..." required class="w-full bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-2.5 text-sm border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-lg text-sm transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>메시지 보내기</span>
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <div class="flex justify-center gap-6">
+                <a href="#" class="text-slate-400 hover:text-brand-500 transition-colors text-lg" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-slate-400 hover:text-brand-500 transition-colors text-lg" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-slate-400 hover:text-brand-500 transition-colors text-lg" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p id="footer-text" contenteditable="true" class="text-slate-400 text-xs">
+                © 2026 홍길동. All rights reserved. Powered by Interactive Core.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts for core logic and animations -->
+    <script>
+        // Start Typing Animation
+        const typingTextElement = document.getElementById('typing-text');
+        const phrases = ["최고를 설계하는 엔지니어.", "아이디어를 현실로 옮깁니다.", "직관적 웹을 개척합니다."];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function typeLoop() {
+            const currentPhrase = phrases[phraseIdx];
+            if (isDeleting) {
+                typingTextElement.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+                typingSpeed = 50;
+            } else {
+                typingTextElement.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+                typingSpeed = 120;
+            }
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typingSpeed = 2000; // Hold full sentence for 2 seconds
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typingSpeed = 500; // Delay before typing next
+            }
+
+            setTimeout(typeLoop, typingSpeed);
+        }
+
+        // Initialize script logic on load
+        window.onload = function() {
+            typeLoop();
+            loadGuestbook();
+            restoreLocalSaves(); // Retrieve edit mode changes if saved
+        };
+
+        // Dark/Light Mode toggle logic
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            showToast('테마가 변경되었습니다!', 'info');
+        });
+
+        // Mobile Menu trigger logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Auto-close menu on link clicks
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Live Edit Mode Logic
+        const editToggle = document.getElementById('edit-toggle');
+        const editControlBar = document.getElementById('edit-control-bar');
+        let editModeActive = false;
+
+        editToggle.addEventListener('click', () => {
+            editModeActive = !editModeActive;
+            
+            if (editModeActive) {
+                document.body.classList.add('editable-active');
+                editControlBar.classList.remove('hidden');
+                editToggle.innerHTML = `<i class="fa-solid fa-lock"></i> <span class="hidden sm:inline">편집 모드 끄기</span>`;
+                editToggle.classList.replace('bg-brand-500', 'bg-emerald-600');
+                
+                // Set all editable items to true
+                document.querySelectorAll('[contenteditable]').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+                
+                showToast('실시간 편집 모드가 켜졌습니다! 텍스트를 바로 수정해 보세요.', 'success');
+            } else {
+                document.body.classList.remove('editable-active');
+                editControlBar.classList.add('hidden');
+                editToggle.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> <span class="hidden sm:inline">편집 모드 켜기</span>`;
+                editToggle.classList.replace('bg-emerald-600', 'bg-brand-500');
+                
+                // Temporarily disable core edit locks so they don't look dashed but can still remember
+                document.querySelectorAll('[contenteditable]').forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                });
+                
+                // Save current edits into LocalStorage
+                saveLocalSaves();
+                showToast('편집한 정보가 브라우저에 임시 저장되었습니다.', 'info');
+            }
+        });
+
+        // Local Storage persistence logic for custom contents
+        function saveLocalSaves() {
+            const editables = document.querySelectorAll('[id][contenteditable]');
+            const contentData = {};
+            editables.forEach(el => {
+                contentData[el.id] = el.innerHTML;
+            });
+            localStorage.setItem('my_intro_portfolio_data', JSON.stringify(contentData));
+        }
+
+        function restoreLocalSaves() {
+            const data = localStorage.getItem('my_intro_portfolio_data');
+            if (data) {
+                const parsed = JSON.parse(data);
+                Object.keys(parsed).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerHTML = parsed[id];
+                    }
+                });
+            }
+            // Ensure contenteditables are false on start until triggered
+            if (!editModeActive) {
+                document.querySelectorAll('[contenteditable]').forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                });
+            }
+        }
+
+        // Reset elements button
+        document.getElementById('reset-content-btn').addEventListener('click', () => {
+            if (confirm('모든 수정을 취소하고 초기 예시 상태로 되돌리시겠습니까?')) {
+                localStorage.removeItem('my_intro_portfolio_data');
+                location.reload();
+            }
+        });
+
+        // Copy HTML Code for Direct Export (Critical tool requirement workaround)
+        document.getElementById('save-html-btn').addEventListener('click', () => {
+            // Remove interactive edit-mode states for clean production code output
+            document.body.classList.remove('editable-active');
+            
+            // Set all editable items to false in the copied template
+            document.querySelectorAll('[contenteditable]').forEach(el => {
+                el.setAttribute('contenteditable', 'false');
+            });
+
+            // Get full DOM HTML
+            const outerHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            // Put it into a temporary input for execCommand copy
+            const tempInput = document.createElement('textarea');
+            tempInput.value = outerHTML;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Restore active state visual cues
+            if (editModeActive) {
+                document.body.classList.add('editable-active');
+                document.querySelectorAll('[contenteditable]').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+            }
+
+            showToast('수정한 내용이 온전히 반영된 HTML 코드가 클립보드에 복사되었습니다!', 'success');
+        });
+
+        // Project filter logic
+        const filterBtns = document.querySelectorAll('.project-filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active styling from all filter buttons
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/10');
+                    b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+                });
+
+                // Add active styling to clicked button
+                btn.classList.add('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/10');
+                btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-400');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Interactive Guestbook submission
+        const guestForm = document.getElementById('guestbook-form');
+        const guestName = document.getElementById('guest-name');
+        const guestMsg = document.getElementById('guest-msg');
+        const guestList = document.getElementById('guest-list');
+        const guestCount = document.getElementById('guestbook-count');
+        const guestEmpty = document.getElementById('guest-empty');
+
+        let guestbookItems = [];
+
+        function loadGuestbook() {
+            const savedBook = localStorage.getItem('guestbook_messages');
+            if (savedBook) {
+                guestbookItems = JSON.parse(savedBook);
+                renderGuestbook();
+            }
+        }
+
+        function renderGuestbook() {
+            if (guestbookItems.length === 0) {
+                guestEmpty.style.display = 'block';
+                guestCount.textContent = '방명록 (0개)';
+                return;
+            }
+
+            guestEmpty.style.display = 'none';
+            guestCount.textContent = `방명록 (${guestbookItems.length}개)`;
+            guestList.innerHTML = '';
+
+            guestbookItems.forEach((item, index) => {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'p-4 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 flex items-start justify-between gap-4 border border-slate-200/40 dark:border-slate-700/40 transition-all hover:translate-x-1';
+                commentDiv.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-slate-800 dark:text-slate-200">${escapeHtml(item.name)}</span>
+                            <span class="text-[10px] text-slate-400">${item.date}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(item.msg)}</p>
+                    </div>
+                    <button onclick="deleteGuestMsg(${index})" class="text-xs text-rose-500 hover:text-rose-700 transition-colors p-1" title="메시지 삭제">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                guestList.appendChild(commentDiv);
+            });
+        }
+
+        guestForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dateStr = new Date().toLocaleString('ko-KR', { hour12: false });
+            const newItem = {
+                name: guestName.value.trim(),
+                msg: guestMsg.value.trim(),
+                date: dateStr
+            };
+
+            guestbookItems.unshift(newItem); // Add to the top of list
+            localStorage.setItem('guestbook_messages', JSON.stringify(guestbookItems));
+            
+            renderGuestbook();
+            guestForm.reset();
+            showToast('방명록 메시지가 등록되었습니다!', 'success');
+        });
+
+        // Expose function for guestbook deletion
+        window.deleteGuestMsg = function(index) {
+            if (confirm('선택하신 방명록 메시지를 삭제하시겠습니까?')) {
+                guestbookItems.splice(index, 1);
+                localStorage.setItem('guestbook_messages', JSON.stringify(guestbookItems));
+                renderGuestbook();
+                showToast('메시지가 성공적으로 삭제되었습니다.', 'info');
+            }
+        };
+
+        // Contact Form Submission Action
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senderName = document.getElementById('form-name').value;
+            const senderEmail = document.getElementById('form-email').value;
+            const senderSubject = document.getElementById('form-subject').value;
+            
+            // Build custom confirmation dialogue cards dynamically
+            showToast(`${senderName}님의 소중한 메일이 시뮬레이션 전송되었습니다!`, 'success');
+            contactForm.reset();
+        });
+
+        // Helper toast notification instead of browser Alert
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-slate-900 text-white border-slate-700';
+            let icon = '<i class="fa-solid fa-info-circle text-blue-400"></i>';
+            
+            if (type === 'success') {
+                bgClass = 'bg-slate-900 text-white border-emerald-500/50';
+                icon = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+            } else if (type === 'error') {
+                bgClass = 'bg-rose-950 text-rose-100 border-rose-500/50';
+                icon = '<i class="fa-solid fa-triangle-exclamation text-rose-400"></i>';
+            }
+            
+            toast.className = `p-4 rounded-xl border flex items-center gap-3 shadow-2xl transition-all duration-300 translate-y-4 opacity-0 max-w-sm ${bgClass}`;
+            toast.innerHTML = `
+                <div class="text-lg">${icon}</div>
+                <div class="text-xs font-medium leading-relaxed">${message}</div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.replace('translate-y-4', 'translate-y-0');
+                toast.classList.replace('opacity-0', 'opacity-100');
+            }, 50);
+            
+            // Auto destroy
+            setTimeout(() => {
+                toast.classList.replace('translate-y-0', 'translate-y-4');
+                toast.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // Sanitizer helper for guestbook
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#039;'
+                }[m];
+            });
+        }
+    </script>
+</body>
+</html>
